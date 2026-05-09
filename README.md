@@ -16,6 +16,12 @@ A lightweight CRM for OPWDD Self-Direction Support Brokers. Built with React, AW
 
 - Node.js 18.19+ or 20.6+ or 22+
 - AWS account with credentials configured (`aws sts get-caller-identity`)
+- AWS CDK bootstrapped in your deployment region:
+  ```bash
+  npm install -g aws-cdk
+  cdk bootstrap aws://ACCOUNT_ID/REGION
+  ```
+  Replace `ACCOUNT_ID` with your AWS account ID and `REGION` with your target region (e.g., `us-east-1`).
 - Git + GitHub account
 
 ## Local Development

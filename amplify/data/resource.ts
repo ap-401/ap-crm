@@ -86,11 +86,6 @@ const schema = a.schema({
       staffingStatus: a.ref('StaffingStatus'),
       nextAction: a.string(),
       internalNotes: a.string(),
-      // Relationships
-      billableHours: a.hasMany('BillableHour', 'clientId'),
-      budgets: a.hasMany('BudgetPipeline', 'clientId'),
-      communications: a.hasMany('CommunicationLog', 'clientId'),
-      tasks: a.hasMany('Task', 'clientId'),
     })
     .authorization((allow) => [allow.owner()])
     .secondaryIndexes((index) => [
@@ -100,7 +95,6 @@ const schema = a.schema({
   BillableHour: a
     .model({
       clientId: a.id().required(),
-      client: a.belongsTo('Client', 'clientId'),
       date: a.date().required(),
       activityType: a.ref('ActivityType'),
       description: a.string(),
@@ -117,7 +111,6 @@ const schema = a.schema({
   BudgetPipeline: a
     .model({
       clientId: a.id().required(),
-      client: a.belongsTo('Client', 'clientId'),
       budgetYear: a.string(),
       submissionDate: a.date(),
       revisionRequestedDate: a.date(),
@@ -134,7 +127,6 @@ const schema = a.schema({
   CommunicationLog: a
     .model({
       clientId: a.id().required(),
-      client: a.belongsTo('Client', 'clientId'),
       date: a.date().required(),
       method: a.ref('CommMethod'),
       direction: a.ref('CommDirection'),
@@ -152,7 +144,6 @@ const schema = a.schema({
   Task: a
     .model({
       clientId: a.id().required(),
-      client: a.belongsTo('Client', 'clientId'),
       task: a.string().required(),
       dueDate: a.date(),
       priority: a.ref('Priority'),
