@@ -20,3 +20,6 @@ amplify_outputs.d.ts
 # OS
 .DS_Store
 Thumbs.db
+
+#Sample files I would like to exclude
+samples/
