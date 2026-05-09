@@ -1,72 +1,6 @@
 import { type ClientSchema, a, defineData } from '@aws-amplify/backend';
 
 const schema = a.schema({
-  // === Enum Types ===
-  ClientStatus: a.enum(['Intake', 'Enrollment', 'Active', 'Review', 'OnHold']),
-  Priority: a.enum(['High', 'Medium', 'Low']),
-  StaffingStatus: a.enum([
-    'FullyStaffed',
-    'PartiallyStaffed',
-    'Recruiting',
-    'NoStaffNeeded',
-  ]),
-  BudgetStage: a.enum([
-    'Drafting',
-    'FIReview',
-    'Submitted',
-    'RevisionRequested',
-    'Approved',
-    'Active',
-  ]),
-  CommMethod: a.enum([
-    'Phone',
-    'Email',
-    'Text',
-    'Zoom',
-    'InPerson',
-    'FIContact',
-    'CareManager',
-  ]),
-  CommDirection: a.enum(['Outbound', 'Inbound']),
-  TaskStatus: a.enum([
-    'NotStarted',
-    'Pending',
-    'InProgress',
-    'Waiting',
-    'Completed',
-    'Cancelled',
-  ]),
-  TaskCategory: a.enum([
-    'Meeting',
-    'Documentation',
-    'FIFollowUp',
-    'Budget',
-    'Staffing',
-    'Renewal',
-    'FamilyOutreach',
-    'Other',
-  ]),
-  ActivityType: a.enum([
-    'IntakeMeeting',
-    'BudgetDevelopment',
-    'BudgetReview',
-    'BudgetRevision',
-    'CircleOfSupport',
-    'MonthlySummaryNotes',
-    'ServicePlanning',
-    'StaffCoordination',
-    'StaffRecruitment',
-    'DocumentCoordination',
-    'FICommunication',
-    'CMCommunication',
-    'FamilyCommunication',
-    'AnnualReview',
-    'CrisisSupport',
-    'Travel',
-    'TrainingAdmin',
-    'Other',
-  ]),
-
   // === Models ===
   Client: a
     .model({
@@ -77,36 +11,30 @@ const schema = a.schema({
       fiscalIntermediary: a.string(),
       careManager: a.string(),
       budgetEndDate: a.date(),
-      status: a.ref('ClientStatus'),
+      status: a.string(),
       lastContact: a.date(),
       nextFollowUp: a.date(),
       annualBudget: a.float(),
-      priority: a.ref('Priority'),
+      priority: a.string(),
       missingDocs: a.boolean(),
-      staffingStatus: a.ref('StaffingStatus'),
+      staffingStatus: a.string(),
       nextAction: a.string(),
       internalNotes: a.string(),
     })
-    .authorization((allow) => [allow.owner()])
-    .secondaryIndexes((index) => [
-      index('status').queryField('listClientsByStatus'),
-    ]),
+    .authorization((allow) => [allow.owner()]),
 
   BillableHour: a
     .model({
       clientId: a.id().required(),
       date: a.date().required(),
-      activityType: a.ref('ActivityType'),
+      activityType: a.string(),
       description: a.string(),
       hours: a.float().required(),
       hourlyRate: a.float(),
       revenue: a.float(),
       billable: a.boolean(),
     })
-    .authorization((allow) => [allow.owner()])
-    .secondaryIndexes((index) => [
-      index('clientId').sortKeys(['date']).queryField('listHoursByClient'),
-    ]),
+    .authorization((allow) => [allow.owner()]),
 
   BudgetPipeline: a
     .model({
@@ -115,46 +43,37 @@ const schema = a.schema({
       submissionDate: a.date(),
       revisionRequestedDate: a.date(),
       approvalDate: a.date(),
-      currentStage: a.ref('BudgetStage'),
+      currentStage: a.string(),
       fiscalIntermediary: a.string(),
       notes: a.string(),
     })
-    .authorization((allow) => [allow.owner()])
-    .secondaryIndexes((index) => [
-      index('clientId').queryField('listBudgetsByClient'),
-    ]),
+    .authorization((allow) => [allow.owner()]),
 
   CommunicationLog: a
     .model({
       clientId: a.id().required(),
       date: a.date().required(),
-      method: a.ref('CommMethod'),
-      direction: a.ref('CommDirection'),
+      method: a.string(),
+      direction: a.string(),
       reason: a.string(),
       summary: a.string(),
       followUpNeeded: a.boolean(),
       followUpDate: a.date(),
       hoursSpent: a.float(),
     })
-    .authorization((allow) => [allow.owner()])
-    .secondaryIndexes((index) => [
-      index('clientId').sortKeys(['date']).queryField('listCommsByClient'),
-    ]),
+    .authorization((allow) => [allow.owner()]),
 
   Task: a
     .model({
       clientId: a.id().required(),
       task: a.string().required(),
       dueDate: a.date(),
-      priority: a.ref('Priority'),
-      status: a.ref('TaskStatus'),
-      category: a.ref('TaskCategory'),
+      priority: a.string(),
+      status: a.string(),
+      category: a.string(),
       notes: a.string(),
     })
-    .authorization((allow) => [allow.owner()])
-    .secondaryIndexes((index) => [
-      index('clientId').queryField('listTasksByClient'),
-    ]),
+    .authorization((allow) => [allow.owner()]),
 
   MonthlyMetric: a
     .model({
@@ -169,10 +88,7 @@ const schema = a.schema({
       budgetsApproved: a.integer(),
       notes: a.string(),
     })
-    .authorization((allow) => [allow.owner()])
-    .secondaryIndexes((index) => [
-      index('month').queryField('listMetricsByMonth'),
-    ]),
+    .authorization((allow) => [allow.owner()]),
 });
 
 export type Schema = ClientSchema<typeof schema>;
