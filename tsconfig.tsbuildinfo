@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/amplify-outputs.d.ts","./src/main.tsx","./src/vite-env.d.ts","./src/components/AddClientModal.tsx","./src/components/AddTaskModal.tsx","./src/components/ClientsTab.tsx","./src/components/DashboardTab.tsx","./src/components/TasksTab.tsx","./src/components/TemplatesTab.tsx"],"errors":true,"version":"5.9.3"}
